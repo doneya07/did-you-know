@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Did You Know? — Random Fun Facts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #16241F;
+    --bg-deep: #0F1B17;
+    --paper: #F3EEE3;
+    --acid: #C8FF4D;
+    --coral: #FF6B4A;
+    --line: rgba(243,238,227,0.14);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(200,255,77,0.07), transparent 40%),
+      var(--bg);
+    color:var(--paper);
+    font-family:'Space Mono', monospace;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:48px 20px 32px;
+    overflow-x:hidden;
+  }
+
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--acid);
+    margin-bottom:10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 9vw, 3.6rem);
+    margin:0 0 6px;
+    text-align:center;
+    line-height:0.98;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--acid);
+  }
+
+  .counter{
+    font-size:0.78rem;
+    color:rgba(243,238,227,0.55);
+    margin-bottom:36px;
+    letter-spacing:0.04em;
+  }
+  .counter span{ color:var(--coral); font-weight:700; }
+
+  .card-stage{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card{
+    width:100%;
+    background:var(--paper);
+    color:var(--bg-deep);
+    border-radius:4px;
+    padding:44px 32px 38px;
+    position:relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    transform: rotate(-0.6deg);
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:14px; left:14px;
+    right:-10px; bottom:-10px;
+    border:1.5px solid rgba(243,238,227,0.25);
+    border-radius:4px;
+    z-index:-1;
+  }
+  .tag{
+    position:absolute;
+    top:-14px; left:32px;
+    background:var(--coral);
+    color:var(--bg-deep);
+    font-size:0.68rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:3px;
+    transform:rotate(-2deg);
+  }
+  .fact-number{
+    font-family:'Fraunces', serif;
+    font-size:0.85rem;
+    color:rgba(15,27,23,0.4);
+    margin-bottom:14px;
+  }
+  .fact-text{
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.25rem, 4.5vw, 1.55rem);
+    font-weight:600;
+    line-height:1.35;
+    min-height:90px;
+  }
+  .fact-text.fade{
+    animation: factIn 0.45s ease;
+  }
+  @keyframes factIn{
+    from{ opacity:0; transform:translateY(6px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .category{
+    margin-top:18px;
+    font-size:0.7rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--bg);
+    opacity:0.6;
+  }
+
+  .controls{
+    display:flex;
+    gap:14px;
+    margin-top:36px;
+  }
+  button{
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    padding:14px 26px;
+    border-radius:3px;
+    border:none;
+    cursor:pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  #nextBtn{
+    background:var(--acid);
+    color:var(--bg-deep);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+  }
+  #nextBtn:hover{ transform:translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.25); }
+  #nextBtn:active{ transform:translateY(1px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+
+  #saveBtn{
+    background:transparent;
+    color:var(--paper);
+    border:1.5px solid var(--line);
+  }
+  #saveBtn:hover{ border-color:var(--acid); color:var(--acid); }
+  #saveBtn.saved{ border-color:var(--coral); color:var(--coral); }
+
+  footer{
+    margin-top:48px;
+    font-size:0.7rem;
+    color:rgba(243,238,227,0.4);
+    letter-spacing:0.04em;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="eyebrow">vol. 01 — pocket trivia</div>
+  <h1>Did you <em>know?</em></h1>
+  <div class="counter">fact <span id="seenCount">1</span> of <span id="totalCount">0</span></div>
+
+  <div class="card-stage">
+    <div class="card">
+      <div class="tag">fact</div>
+      <div class="fact-number" id="factNum">№ 01</div>
+      <div class="fact-text" id="factText">Loading a fact...</div>
+      <div class="category" id="factCategory">— general</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="nextBtn">Next fact →</button>
+    <button id="saveBtn">☆ save</button>
+  </div>
+
+  <footer>tap "next fact" as many times as you like<br>built with curiosity</footer>
+
+<script>
+const facts = [
+  { text: "Honey never spoils — archaeologists have found 3,000-year-old honey in Egyptian tombs that's still edible.", category: "food" },
+  { text: "Octopuses have three hearts, and two of them stop beating when they swim.", category: "animals" },
+  { text: "A bolt of lightning is roughly five times hotter than the surface of the sun.", category: "science" },
+  { text: "Bananas are botanically classified as berries, but strawberries aren't.", category: "food" },
+  { text: "The Eiffel Tower grows about 6 inches taller in summer due to heat expansion.", category: "places" },
+  { text: "Sea otters hold hands while sleeping so they don't drift apart.", category: "animals" },
+  { text: "There are more possible chess games than atoms in the observable universe.", category: "numbers" },
+  { text: "Sharks existed before trees — they've been around for about 400 million years.", category: "animals" },
+  { text: "A single cloud can weigh more than a million pounds.", category: "science" },
+  { text: "Octopuses can taste light with their skin, even though they can't see color.", category: "animals" },
+  { text: "The shortest war in history lasted around 38 minutes — Britain vs Zanzibar, 1896.", category: "history" },
+  { text: "Wombat poop is cube-shaped, which keeps it from rolling away and marks territory.", category: "animals" },
+  { text: "Hot water freezes faster than cold water in certain conditions — it's called the Mpemba effect.", category: "science" },
+  { text: "Venus is the only planet that spins clockwise while orbiting the sun.", category: "space" },
+  { text: "Your nose can recognize about 1 trillion different scents.", category: "body" },
+  { text: "The inventor of the Pringles can is now buried in one.", category: "history" },
+  { text: "A group of flamingos is called a 'flamboyance'.", category: "animals" },
+  { text: "Scotland's national animal is the unicorn.", category: "places" },
+  { text: "Bubble wrap was originally invented as wallpaper.", category: "history" },
+  { text: "It rains diamonds on Jupiter and Saturn due to extreme atmospheric pressure.", category: "space" }
+];
+
+let order = [];
+let pointer = 0;
+let saved = new Set();
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildOrder(){
+  order = shuffle(facts.map((_, i) => i));
+  pointer = 0;
+}
+
+function showFact(){
+  if(pointer >= order.length){
+    buildOrder();
+  }
+  const idx = order[pointer];
+  const fact = facts[idx];
+
+  const numEl = document.getElementById('factNum');
+  const textEl = document.getElementById('factText');
+  const catEl = document.getElementById('factCategory');
+  const seenEl = document.getElementById('seenCount');
+
+  numEl.textContent = '№ ' + String(pointer + 1).padStart(2, '0');
+  textEl.textContent = fact.text;
+  catEl.textContent = '— ' + fact.category;
+  seenEl.textContent = pointer + 1;
+
+  textEl.classList.remove('fade');
+  void textEl.offsetWidth;
+  textEl.classList.add('fade');
+
+  const saveBtn = document.getElementById('saveBtn');
+  saveBtn.classList.toggle('saved', saved.has(idx));
+  saveBtn.textContent = saved.has(idx) ? '★ saved' : '☆ save';
+
+  pointer++;
+}
+
+document.getElementById('totalCount').textContent = facts.length;
+buildOrder();
+showFact();
+
+document.getElementById('nextBtn').addEventListener('click', showFact);
+
+document.getElementById('saveBtn').addEventListener('click', () => {
+  const idx = order[pointer - 1];
+  const saveBtn = document.getElementById('saveBtn');
+  if(saved.has(idx)){
+    saved.delete(idx);
+    saveBtn.classList.remove('saved');
+    saveBtn.textContent = '☆ save';
+  } else {
+    saved.add(idx);
+    saveBtn.classList.add('saved');
+    saveBtn.textContent = '★ saved';
+  }
+});
+</script>
+</body>
+</html>
